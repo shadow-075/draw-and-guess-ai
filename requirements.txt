@@ -1,0 +1,15 @@
+# Full development environment (training + evaluation + backend).
+# Python 3.10 - 3.12 recommended.
+# CPU-only PyTorch (smaller download). For a GPU build install torch from pytorch.org instead.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+pillow>=10.0
+requests>=2.31
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5

@@ -1,0 +1,8 @@
+# Slim, inference-only dependencies for deployment (Render etc.).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+numpy>=1.26
+pillow>=10.0
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.5

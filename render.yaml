@@ -1,0 +1,16 @@
+# Render Blueprint (optional, NOT tested by the author - verify the build command on your account;
+# if Node is unavailable in the Python runtime, use the two-service setup from the README instead).
+#  Deploys the API + built frontend as ONE free web service.
+services:
+  - type: web
+    name: draw-and-guess-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-backend.txt && cd frontend && npm install && VITE_API_URL= npm run build
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DNG_TORCH_THREADS
+        value: "1"
